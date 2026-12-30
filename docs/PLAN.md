@@ -13,7 +13,7 @@ In this document **"she"** is the player, **"you"** is the parent, and **"I"** i
 | Step | Status |
 |---|---|
 | 0. Repository and plan | Done |
-| 1. Empty game running on her tablet | In progress |
+| 1. Empty game running on her tablet | Built, waiting for tablet check |
 | 2. Art and voice pilot (go/no-go) | Not started |
 | 3. The brain | Not started |
 | 4. Pre-reader toolkit | Not started |
@@ -173,7 +173,7 @@ Every step ends with `npm run check` green (types, unit, assets, browser tests),
 - **Done when:** `git ls-remote origin main` matches the local commit; the four files show on GitHub; a search of the repo finds no surname, email, age or the reference picture.
 
 ### Step 1. Empty game running on her tablet
-- Phaser "tap to play" screen, landscape, offline install, GitHub Actions for test and deploy, hidden frame-rate display. 👤 You switch Pages to "GitHub Actions" once in the repo settings.
+- Phaser "tap to play" screen with a wobbling egg, drawn at 1920×1200 and scaled to any tablet, landscape, offline install, GitHub Actions for test and deploy, hidden frame-rate display. 👤 You switch Pages to "GitHub Actions" once in the repo settings.
 - **Tests:** Playwright loads the live page, waits for it to cache, goes offline, reloads and still plays. A test hook `window.__game` reports scene and state, in test builds only.
 - 👤 **Tablet check:** install from Chrome, turn on airplane mode, open it, hear a sound, pin the app. If the install is blocked, build the APK now rather than in Step 11.
 

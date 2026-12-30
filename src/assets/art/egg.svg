@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <radialGradient id="body" cx="38%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#fdeeb4"/>
+      <stop offset=".75" stop-color="#f3cd72"/><stop offset="1" stop-color="#c98d35"/>
+    </radialGradient>
+    <radialGradient id="spot" cx="35%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#b8ec5a"/><stop offset=".6" stop-color="#6cc02f"/><stop offset="1" stop-color="#3d8a1f"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ffe9a8" stop-opacity=".9"/>
+    </linearGradient>
+    <clipPath id="shell"><path d="M200 14C292 14 384 176 384 300 384 412 304 486 200 486 96 486 16 412 16 300 16 176 108 14 200 14Z"/></clipPath>
+    <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <path d="M200 14C292 14 384 176 384 300 384 412 304 486 200 486 96 486 16 412 16 300 16 176 108 14 200 14Z" fill="url(#body)"/>
+  <g clip-path="url(#shell)">
+    <g fill="url(#spot)">
+      <ellipse cx="282" cy="150" rx="46" ry="40" transform="rotate(24 282 150)"/>
+      <ellipse cx="96" cy="262" rx="50" ry="44" transform="rotate(-18 96 262)"/>
+      <ellipse cx="238" cy="312" rx="58" ry="48" transform="rotate(8 238 312)"/>
+      <ellipse cx="362" cy="318" rx="40" ry="50"/>
+      <ellipse cx="128" cy="424" rx="54" ry="40" transform="rotate(16 128 424)"/>
+      <ellipse cx="296" cy="446" rx="44" ry="32" transform="rotate(-14 296 446)"/>
+      <ellipse cx="172" cy="76" rx="26" ry="22"/>
+      <circle cx="190" cy="208" r="17"/><circle cx="330" cy="232" r="14"/><circle cx="52" cy="352" r="16"/>
+    </g>
+    <path d="M200 14C292 14 384 176 384 300 384 412 304 486 200 486" fill="none" stroke="url(#rim)" stroke-width="26" filter="url(#soft)"/>
+    <ellipse cx="200" cy="500" rx="210" ry="70" fill="#8a5a1c" opacity=".35" filter="url(#soft)"/>
+    <ellipse cx="124" cy="132" rx="38" ry="66" fill="#fff" opacity=".8" transform="rotate(28 124 132)" filter="url(#soft)"/>
+    <ellipse cx="112" cy="118" rx="15" ry="30" fill="#fff" opacity=".95" transform="rotate(28 112 118)"/>
+  </g>
+</svg>

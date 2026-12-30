@@ -1,0 +1,67 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #8ed66b;
+}
+
+/* Little hands press, hold and pinch. None of that should select, zoom or scroll the page. */
+* {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+}
+
+#turn-me {
+  display: none;
+  position: fixed;
+  inset: 0;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, #fffbe0, #8ed66b 70%);
+}
+
+#turn-me .tablet {
+  width: 30vmin;
+  height: 46vmin;
+  padding: 2.5vmin;
+  box-sizing: border-box;
+  border-radius: 5vmin;
+  background: #4b3a2a;
+  animation: turn 3s ease-in-out infinite;
+}
+
+#turn-me .tablet span {
+  display: block;
+  height: 100%;
+  border-radius: 3vmin;
+  background: linear-gradient(#9fe8dc, #c9f2b0 55%, #5cbc37 56%);
+}
+
+@media (orientation: portrait) {
+  #turn-me {
+    display: grid;
+  }
+}
+
+@keyframes turn {
+  0%,
+  25% {
+    transform: rotate(0);
+  }
+  60%,
+  90% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}

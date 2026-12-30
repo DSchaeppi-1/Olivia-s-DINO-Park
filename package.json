@@ -1,0 +1,36 @@
+{
+  "name": "dino-park",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:test": "vite build --mode test --outDir dist-test",
+    "preview": "vite preview",
+    "types": "tsc --noEmit",
+    "unit": "vitest run",
+    "e2e": "playwright test",
+    "e2e:live": "playwright test --config playwright.live.config.ts",
+    "assets": "node tools/art/make_icons.mjs && python3 -I tools/audio/make_placeholders.py",
+    "check": "npm run types && npm run unit && npm run build && npm run build:test && npm run e2e"
+  },
+  "dependencies": {
+    "@fontsource/andika": "6.0.2",
+    "@fontsource/fredoka": "6.0.1",
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2",
+    "workbox-build": "7.4.1",
+    "workbox-window": "7.4.1"
+  }
+}
