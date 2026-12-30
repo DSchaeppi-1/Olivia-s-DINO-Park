@@ -13,19 +13,18 @@ In this document **"she"** is the player, **"you"** is the parent, and **"I"** i
 | Step | Status |
 |---|---|
 | 0. Repository and plan | Done |
-| 1. Empty game running on her tablet | Not started |
+| 1. Empty game running on her tablet | In progress |
 | 2. Art and voice pilot (go/no-go) | Not started |
 | 3. The brain | Not started |
 | 4. Pre-reader toolkit | Not started |
-| 5. The zoo with one dino | Not started |
-| 6. Three eggs | Not started |
-| 7. First version for Olivia | Not started |
-| 8. Colouring studio | Not started |
-| 9. Archaeologist set | Not started |
-| 10. Letters and music | Not started |
-| 11. Shop, dress-up and a bigger zoo | Not started |
-| 12. Seven more dinos, parent area, backup app | Not started |
-| 13. Final acceptance | Not started |
+| 5. The full zoo: 8 dinos, 8 pens, 8 toys | Not started |
+| 6. First two mini-games | Not started |
+| 7. Colouring studio | Not started |
+| 8. Archaeologist set | Not started |
+| 9. Letters and music | Not started |
+| 10. Dress-up | Not started |
+| 11. Parent area and backup app | Not started |
+| 12. Final acceptance | Not started |
 
 ## Decisions
 
@@ -38,13 +37,16 @@ In this document **"she"** is the player, **"you"** is the parent, and **"I"** i
 | Sim style | Real sim: hunger and friendship **can fall**, but only during play. Closed = paused |
 | Meal wait | 2–3 min, shown as a leaf filling up, no digits |
 | Starter | Pick 1 of 3 eggs: T-rex, Triceratops, Long-neck |
+| Zoo size | 8 dinos in 8 pens, built and hatched one at a time |
+| Toys | 8 toys in the store. Every dino has its own animation for every toy (64) |
+| First playtest | When all 8 dinos and 8 toys are done (end of Step 5) |
 | Mini-games | Puzzles, memory, bones and silhouettes, colouring, fossil dig, snack counting, letter tracing, egg hatching, dino band |
 | Letters | Start with O-L-I-V-A, then M, S, T, D, R, one new letter at a time |
 | Money | Prices 1–10, later a "10-coin bag" for prices 20–50 |
 | Session | "Dino bedtime" after 20 min, adjustable in a parent area |
 
 **Defaults I chose (say if you disagree):**
-- **At most 3 dinos are awake with needs at once.** The rest nap in their pens, paused. Ten dinos each wanting food every 2.5 minutes would be impossible for her, and friendship would fall whatever she did.
+- **At most 3 dinos are awake with needs at once.** The rest nap in their pens, paused. Eight dinos each wanting food every 2.5 minutes would be impossible for her, and friendship would fall whatever she did.
 - Friendship never drops below 1 heart, never drops during a mini-game, and never takes back items or tricks she owns. A dino is never sick, dead or gone.
 - Basic leaf food is always free, so she can't get stuck with no money.
 - The public repo holds her first name only: no surname, age, birthday, photo or voice. Commits use a no-reply email address.
@@ -73,7 +75,7 @@ src/ui/     BigButton, HintLadder, Narrator, WordBuilder, DragPiece, CoinSlot, P
 src/rig/    DinoRig.ts, animations.ts, rigs/{biped,quadruped,longneck,flyer}.json
 src/scenes/ Title, Hatch, Zoo, Shop, DressUp, Bedtime, ParentArea
 src/games/  MiniGame.ts (shared contract) + one folder per mini-game
-src/content/ dinos.json items.json words.json lines.json balance.json      (all tuning lives here)
+src/content/ dinos.json toys.json items.json words.json lines.json balance.json      (all tuning lives here)
 tools/      art/{kaggle,cutout,rig}/  voice/   (offline generation scripts, prompts, seeds)
 tests/      unit/  e2e/  assets/  sim/
 ```
@@ -94,11 +96,41 @@ tests/      unit/  e2e/  assets/  sim/
 
 **Starting numbers** (in `balance.json`, tuned by simulation and then by watching her):
 - **Needs:** leaf refills in 150 s of play. Then a hopeful tummy rub. After 5 more minutes unfed the dino sits down and won't do tricks. After that it loses 1 heart per 5 minutes ignored.
-- **Care:** meal +6, favourite food +10, toy +4, snack +3, petting +2, kiss +2. Each gives full points once a minute; repeats still play the happy animation.
+- **Care:** meal +6, favourite food +10, toy +4, favourite toy +8, snack +3, petting +2, kiss +2. Each gives full points once a minute; repeats still play the happy animation.
 - **Hearts:** reached at 0, 20, 60, 120 and 200 points.
-- **Shop:** snack 1, toy 3, hat 3–6, face paint 2–4, nail polish 2, plants 4–8, pen 8, egg 10. The 10-coin bag appears after 10 successful purchases of 5 coins or more.
+- **Shop:** snack 1, toys 3–10, hat 3–6, face paint 2–4, nail polish 2, plants 4–8, pen 8, egg 10. The 10-coin bag appears after 10 successful purchases of 5 coins or more.
 
-**Growth:** 10 pens, bought one at a time. Later dinos: Stegosaurus, Ankylosaurus, Parasaurolophus, Velociraptor, Spinosaurus, Pachycephalosaurus, Pteranodon.
+### The 8 dinos
+
+| Dino | Body shape | Personality | Own style of play | Favourite toy |
+|---|---|---|---|---|
+| T-rex (starter) | Two legs | Bold, clumsy | Tiny arms try first, then it uses its mouth | Ball |
+| Triceratops (starter) | Four legs | Gentle, strong | Tosses and catches with its horns | Tug rope |
+| Long-neck (starter) | Long neck | Slow, sweet | Sways and lifts things up high | Bubbles |
+| Stegosaurus | Four legs | Shy | Back plates wiggle, tail swishes | Teddy |
+| Ankylosaurus | Four legs | Stompy | Whacks with its tail club | Drum |
+| Parasaurolophus | Two legs | Musical | Honks through its crest | Splash puddle |
+| Velociraptor | Two legs | Fast, cheeky | Zooms around and pounces | Butterfly kite |
+| Pteranodon | Flyer | Silly | Flaps, swoops and hovers | Trampoline |
+
+### The 8 toys
+
+| Toy | Price | What happens |
+|---|---|---|
+| Ball | 3 | Chases it and headbutts it back to her |
+| Bubbles | 3 | Snaps at them, one pops on its nose, sneeze |
+| Teddy | 4 | Sniffs it, cuddles it, curls up |
+| Drum | 5 | Stomps a beat, she can tap along |
+| Tug rope | 5 | Pulls, wobbles and tumbles over |
+| Splash puddle | 6 | Jumps in, big splash, shakes itself dry |
+| Butterfly kite | 8 | Chases it and leaps |
+| Trampoline | 10 | Bounces higher with each tap |
+
+- **64 animations (8 × 8).** Each toy has a base movement for each of the 4 body shapes, and each dino then adds its own style from the table. No two dinos play with a toy the same way.
+- A toy is bought once and kept. Playing gives +4 friendship, or +8 with the dino's favourite.
+- Missing toys show their price in coins. Nothing flashes or nags.
+
+Pteranodon is a flying reptile rather than a true dinosaur, and the narrator says so.
 
 ### The 9 mini-games
 Each round is 3–5 turns, about 1–2 minutes. It steps up after two rounds without full help, and quietly steps down after two full helps in one round.
@@ -143,14 +175,14 @@ Every step ends with `npm run check` green (types, unit, assets, browser tests),
 ### Step 1. Empty game running on her tablet
 - Phaser "tap to play" screen, landscape, offline install, GitHub Actions for test and deploy, hidden frame-rate display. 👤 You switch Pages to "GitHub Actions" once in the repo settings.
 - **Tests:** Playwright loads the live page, waits for it to cache, goes offline, reloads and still plays. A test hook `window.__game` reports scene and state, in test builds only.
-- 👤 **Tablet check:** install from Chrome, turn on airplane mode, open it, hear a sound, pin the app. If the install is blocked, build the APK now rather than in Step 12.
+- 👤 **Tablet check:** install from Chrome, turn on airplane mode, open it, hear a sound, pin the app. If the install is blocked, build the APK now rather than in Step 11.
 
 ### Step 2. Art and voice pilot (go/no-go)
 - 👤 **Kaggle setup (you, once):** make a free account, verify your phone (needed for GPUs), create an API token, and save it in the secure form I open. Never paste it in chat. I'll also ask you to approve Kaggle's web addresses for this environment.
 - `tools/art/kaggle/` holds the notebooks. Each run is private, uses fixed seeds, has a time limit, stops itself when done, and saves only pictures and a log.
 - Write `ART_BIBLE.md` with colours, lighting, eye style and prompts for an **original** baby T-rex.
 - **Lock the style:** make about 60 test pictures, 👤 you pick the 20–30 best, then train the style add-on on those. One published run took about 4.5 hours on a free Kaggle GPU. Compare with and without it, side by side.
-- Cut the T-rex into parts (tail, body, belly, arms, legs, head, jaw, eyelids, pupils, claws, spikes). Animate idle, blink, chew, jump, wave, roar, spin and petting. Fit one hat, one face paint and one nail polish.
+- Cut the T-rex into parts (tail, body, belly, arms, legs, head, jaw, eyelids, pupils, claws, spikes). Animate idle, blink, chew, jump, wave, roar, spin, petting and playing with the ball. Fit one hat, one face paint and one nail polish.
 - Generate 10 voice lines, 10 letter sounds and the "D-I-G" animation.
 - **Tests:** one command starts a Kaggle run, waits, and brings the files back; the same seed gives a matching picture; GPU hours used are logged and stay under 25 a week; clean transparent edges; no gaps between parts at the extreme of every pose; hat stays within 4 px of its head point through every animation; one texture sheet of 2048 px or less per dino; each letter sound under 0.6 s.
 - 👤 **Your approval** of a preview page: look, movement, and all 10 letter sounds by ear, which I can't judge myself.
@@ -165,42 +197,63 @@ Every step ends with `npm run check` green (types, unit, assets, browser tests),
 - Build everything in `src/ui/`, plus the `MiniGame` contract (`start`, `hint(level)`, `autoSolve`, `finish`) that all 9 games implement.
 - **Tests, run automatically against every game from here on:** each hint appears at 7, 14 and 21 s on a fake clock; touch resets it; no two voices overlap; every tappable thing is at least 126 px at 1280×800 and 960×600; five random wrong answers never end a round or lose a coin; home always works; 20 opens and closes don't grow memory.
 
-### Step 5. The zoo with one dino
-- Pen, ticket stand, empty pen, leaf timer, hungry poses, feeding, snack and toy tossing, kisses, petting, hearts, tricks, visitors and coins.
-- **Tests:** browser script feeds the dino, jumps 149 s (no feeding yet) then 151 s (feeding allowed); each care action moves friendship by the `balance.json` amount; each heart level unlocks its trick and price; the timer picture matches the clock; under 100 draw calls.
+### Step 5. The full zoo: 8 dinos, 8 pens, 8 toys
 
-### Step 6. Three eggs
-- Hatching game, Triceratops and Long-neck art with four-legged and long-neck rigs, first-run story.
-- **Tests:** each egg leads to the right dino and survives a restart; the Step 2 art tests pass for all three; first launch to first feeding is possible in under 2 minutes using only the ghost hand's suggestions.
+Built in four parts. Each part ends with its tests passing, a live update, and 👤 you trying it on the tablet.
 
-### Step 7. First version for Olivia
-- Snack counting, memory cards, basic Dino bedtime (finish the round, sunset, dinos sleep, goodnight, stays asleep until a grown-up unlocks it).
-- **Tests:** both games pass the shared contract at every difficulty; bedtime starts at 20 min but never mid-round.
-- 👤 **Playtest with her, 10–15 min, you mostly silent.** `PLAYTEST.md` has the checklist: did she start alone, which guides appeared, where did she get stuck, what did she repeat? **Pass:** she feeds the dino and finishes one mini-game without you touching the screen. Fix what fails before Step 8.
+**5A. One dino and the care loop.** T-rex, ticket stand, empty pen, leaf timer, hungry poses, feeding, snacks, kisses, petting, hearts, tricks, visitors, coins, and the ball.
+- *Tests:* fed at 0 s, can't feed at 149 s, can at 151 s; every care action adds the `balance.json` amount; each heart level unlocks its trick and price; the leaf picture matches the clock.
 
-### Step 8. Colouring studio
+**5B. Eggs, hatching and pens.** The hatching mini-game, choosing 1 of 3 starter eggs, Triceratops and Long-neck, and a store selling food, eggs and pens through the coin slot that counts aloud. The zoo grows from 2 pens to 8. An egg needs an empty pen, and the game shows her that with a picture.
+- *Tests:* each egg gives the right dino and survives a restart; the zoo can be built from 2 to 8 pens and no further; buying an egg with no free pen offers the pen instead and takes no coins; coins never go negative; never more than 3 dinos awake with needs; first launch to first feeding takes under 2 minutes following only the ghost hand.
+
+**5C. Toy store.** All 8 toys, animated for the 3 starter dinos (24 animations).
+- *Tests:* the toy animation tests below, for 3 dinos.
+
+**5D. Five more dinos.** Stegosaurus, Ankylosaurus, Parasaurolophus, Velociraptor, then Pteranodon last because it needs its own flying skeleton. Each arrives with every basic movement, all 5 tricks and all 8 toys (40 more animations). Dino bedtime is added here, so it's in place before she plays.
+- *Tests:* the toy animation tests below, for all 8 dinos; bedtime starts at 20 minutes but never in the middle of a hatch or a toy.
+
+**Toy animation tests** (automatic, for every dino and toy pair):
+- All 64 exist. A missing pair fails the build.
+- Each is really different: the movement data for any two toys on one dino, or any two dinos with one toy, must differ by a set amount.
+- The toy touches the right body part at the right moment (mouth, horns, foot or tail), within 12 px.
+- No gaps between body parts at any frame; each lasts 2–5 s; it can be interrupted by a tap and always returns to standing.
+- A contact sheet per dino is saved for you to look over.
+
+**Zoo tests at full size:** all 8 dinos in 8 pens under 100 draw calls, with only pens on or near the screen loaded. A simulated average player affords something every 3–4 minutes and hatches all 8 in about 6–10 sessions.
+
+👤 **First playtest with Olivia, 10–15 min, you mostly silent.** `PLAYTEST.md` has the checklist: did she start alone, which guides appeared, where did she get stuck, what did she repeat? **Pass:** without you touching the screen she feeds a dino, plays with a toy and hatches an egg. We fix what confused her before Step 6.
+
+**Trade-off of testing late:** if something basic confuses her, the fix may touch all 8 dinos. To limit that, all dinos share the same buttons, guides and timing code, so most fixes are made once.
+
+### Step 6. First two mini-games
+- Snack counting and memory cards, reached from signposts in the zoo.
+- **Tests:** both games pass the shared contract at every difficulty; a round pays its coins once; feeding timers keep filling while she plays, and nothing falls.
+- 👤 **Short playtest with her.** **Pass:** she finishes one mini-game without you touching the screen. Fix what fails before Step 7.
+
+### Step 7. Colouring studio
 - Layers: paper, paint, stickers, line art. The paint can fills pre-made regions, so colour never leaks. Undo, saved gallery, 6 pictures at first.
 - **Tests:** a fill changes only its own region; the eraser leaves the lines alone; 20 undos restore the exact picture; every region is bigger than her fingertip; a drawing survives a restart.
 
-### Step 9. Archaeologist set
+### Step 8. Archaeologist set
 - Fossil dig, bones and silhouettes, puzzles. Dug bones feed the museum board.
 - **Tests:** silhouette matches the dino outline 98% or better; no bone sits outside the outline; puzzle pieces rebuild the picture exactly; a piece snaps when dropped within 2 cm and stays put otherwise.
 
-### Step 10. Letters and music
+### Step 9. Letters and music
 - Letter tracing with name, sound and word animation; letter progress; dino band.
 - **Tests:** tracing succeeds with 1 cm wobble and with lifted fingers; a new letter unlocks only after the previous one is done twice; highlighted letters stay within 100 ms of the voice; band sounds start within 100 ms of touch.
 - 👤 You listen to every letter sound on one page and tick good or redo.
 
-### Step 11. Shop, dress-up and a bigger zoo
-- Coin slot that counts aloud, hats, face paint, nail polish, plants, pens, 10-coin bag, waking and napping dinos.
-- **Tests:** coins never go negative; "not yet" always shows how to earn more; every cosmetic fits every dino in every animation (automatic contact sheets); the 10-coin bag appears exactly on its trigger; never more than 3 dinos with needs.
+### Step 10. Dress-up
+- Hats, face paint, nail polish, plants and the 10-coin bag, added to the store from Step 5.
+- **Tests:** coins never go negative; "not yet" always shows how to earn more; every cosmetic fits every dino in every animation, toy play included (automatic contact sheets); the 10-coin bag appears exactly on its trigger.
 
-### Step 12. Seven more dinos, parent area, backup app
-- Dinos one at a time through the approved pipeline. Parent area behind a grown-up question: session length, volume cap, music off, calmer motion, letter progress, save export and import. APK in GitHub Releases.
-- **Tests:** all art and cosmetic checks for all 10 dinos; exported save restores fully on a clean browser; total download 30 MB or less; APK builds in Actions. 👤 APK opens on the tablet.
+### Step 11. Parent area and backup app
+- Parent area behind a grown-up question: session length, volume cap, music off, calmer motion, letter progress, save export and import. APK in GitHub Releases.
+- **Tests:** exported save restores fully on a clean browser; total download 30 MB or less; APK builds in Actions. 👤 APK opens on the tablet.
 
-### Step 13. Final acceptance
-- **Automatic:** full `npm run check`; a robot plays 10 sessions from egg to 10 dinos with no errors; offline test on the live site; no request leaves the game's own address; every asset listed in `CREDITS.md` with its licence.
+### Step 12. Final acceptance
+- **Automatic:** full `npm run check`; a robot plays 10 sessions from egg to 8 dinos with no errors; offline test on the live site; no request leaves the game's own address; every asset listed in `CREDITS.md` with its licence.
 - 👤 **On the tablet:** steady 30 frames a second or more in the full zoo; a whole session in airplane mode; bedtime ends calmly; she can choose and finish at least 5 of the 9 games alone.
 
 ## Risks

@@ -116,4 +116,4 @@ Lines marked **Our call** are design judgement, not findings. The real test is w
 - How good the free models look in the target style. Step 2 answers this.
 - Kaggle's exact limits on a new account, and real time per picture.
 - Whether the web app installs cleanly on the actual tablet. Step 1 answers this.
-- Ideal idle and waiting times for this player. Step 7's playtest starts to answer this.
+- Ideal idle and waiting times for this player. Step 5's playtest starts to answer this.
