@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { BigButton } from '../ui/BigButton';
 import { MAIN_TARGET_CM, touchSize } from '../ui/layout';
 import { JungleScene } from './Jungle';
 
@@ -25,6 +26,8 @@ export class Play extends JungleScene {
     const nest = this.add.image(0, 0, 'nest').setOrigin(0.5, 0.62);
     this.hand = this.add.image(0, 0, 'hand').setOrigin(0.4, 0.05);
 
+    const practice = new BigButton(this, 'practice', 'other').onLift(() => this.scene.start('Practice'));
+
     this.stars = this.add.group();
 
     this.keepLaidOut((width, height) => {
@@ -35,6 +38,7 @@ export class Play extends JungleScene {
       this.egg.setPosition(width / 2, height * 0.77).setScale(this.eggScale).setAngle(0);
       nest.setPosition(width / 2, height * 0.77).setScale((this.eggScale * this.egg.width * 1.9) / nest.width);
       this.hand.setScale(eggHeight / 640);
+      practice.place(width - height * 0.17, height * 0.8, height * 0.22);
       this.breathe();
       this.showHand();
     });

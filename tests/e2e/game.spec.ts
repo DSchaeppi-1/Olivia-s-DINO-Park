@@ -26,7 +26,7 @@ test('tap to play leads to the egg', async ({ page }) => {
   expect(await look(page, (g) => g.handVisible())).toBe(true);
   await start(page);
   expect(await look(page, (g) => g.scenes())).toContain('Play');
-  expect((await look(page, (g) => g.targets())).map((t) => t.name)).toEqual(['egg']);
+  expect((await look(page, (g) => g.targets())).map((t) => t.name)).toEqual(['egg', 'practice']);
 });
 
 test('sound wakes on the first tap and the egg really makes a noise', async ({ page }) => {
@@ -45,7 +45,7 @@ test('everything tappable is at least 2 cm', async ({ page }) => {
   const seen = await look(page, (g) => g.targets());
   await start(page);
   seen.push(...(await look(page, (g) => g.targets())));
-  expect(seen.map((t) => t.name).sort()).toEqual(['egg', 'play']);
+  expect(seen.map((t) => t.name).sort()).toEqual(['egg', 'play', 'practice']);
   for (const t of seen) {
     expect(t.width, `${t.name} width`).toBeGreaterThanOrEqual(126);
     expect(t.height, `${t.name} height`).toBeGreaterThanOrEqual(126);

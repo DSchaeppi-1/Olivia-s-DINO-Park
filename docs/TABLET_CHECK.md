@@ -17,6 +17,12 @@ If Android blocks the install, stop here and say so. There is a backup way to in
 - [ ] Turn on airplane mode, swipe the game away from recent apps, open it again: it still works
 - [ ] Tap the **top-left corner 5 times**. Note the two numbers after "speed" and "slowest", and check it says "offline ready". Tap 5 more times to hide it
 
+## Try the practice game (version 0.2.0 and later)
+Tap the purple button with three eggs. The voice only hums for now, and the words show at the bottom for you. If the button is missing, close the game fully and open it again: updates arrive on the next launch.
+- [ ] Wait without touching: the egg wiggles at 7 seconds, a hand shows what to do at 14, wrong eggs fade at 21
+- [ ] Put the egg in the nest by dragging, then play again and do it with two taps: egg, then nest
+- [ ] The home button takes you back
+
 ## Lock her into the game
 1. Tablet **Settings**, search for **pin** and turn on **App pinning** (some tablets call it **Pin windows** or **Screen pinning**). Turn on the PIN option too.
 2. Open the game, open recent apps, tap the game's icon, then **Pin**.

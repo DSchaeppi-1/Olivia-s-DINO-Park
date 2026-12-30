@@ -16,7 +16,7 @@ In this document **"she"** is the player, **"you"** is the parent, and **"I"** i
 | 1. Empty game running on her tablet | Built, waiting for tablet check |
 | 2. Art and voice pilot (go/no-go) | Not started |
 | 3. The brain | Done. Built before Step 2 while Step 1 waited to be published |
-| 4. Pre-reader toolkit | Not started |
+| 4. Pre-reader toolkit | Done, with hums and captions standing in for the voices until Step 2 |
 | 5. The full zoo: 8 dinos, 8 pens, 8 toys | Not started |
 | 6. First two mini-games | Not started |
 | 7. Colouring studio | Not started |
@@ -198,6 +198,7 @@ Every step ends with `npm run check` green (types, unit, assets, browser tests),
 ### Step 4. Pre-reader toolkit
 - Build everything in `src/ui/`, plus the `MiniGame` contract (`start`, `hint(level)`, `autoSolve`, `finish`) that all 9 games implement.
 - **Tests, run automatically against every game from here on:** each hint appears at 7, 14 and 21 s on a fake clock; touch resets it; no two voices overlap; every tappable thing is at least 126 px at 1280×800 and 960×600; five random wrong answers never end a round or lose a coin; home always works; 20 opens and closes don't grow memory.
+- **How to add a mini-game:** extend `src/games/MiniGameScene.ts`, add it to `src/games/list.ts`, and every shared test runs on it. `Practice.ts` is a small example, replaced in Step 5.
 
 ### Step 5. The full zoo: 8 dinos, 8 pens, 8 toys
 

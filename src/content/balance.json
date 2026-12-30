@@ -48,8 +48,10 @@
       "dig": 3,
       "tracing": 3,
       "band": 3,
-      "colouring": 2
+      "colouring": 2,
+      "practice": 2
     }
   },
+  "hints": { "atSeconds": [7, 14, 21], "calmAtSeconds": 50 },
   "session": { "minutes": 20 }
 }

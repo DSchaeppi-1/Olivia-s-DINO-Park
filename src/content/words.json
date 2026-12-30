@@ -1,0 +1,7 @@
+{
+  "dig": { "parts": ["D", "I", "G"], "sounds": ["d", "i", "g"] },
+  "mud": { "parts": ["M", "U", "D"], "sounds": ["m", "u", "d"] },
+  "hat": { "parts": ["H", "A", "T"], "sounds": ["h", "a", "t"] },
+  "rex": { "parts": ["R", "E", "X"], "sounds": ["r", "e", "ks"] },
+  "triceratops": { "parts": ["Tri", "cer", "a", "tops"], "sounds": ["tri", "cer", "a", "tops"] }
+}
