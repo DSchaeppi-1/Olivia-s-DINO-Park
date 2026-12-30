@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { browserStore, keepForever } from './core/browserStore';
+import { SaveFile } from './core/save';
 import { offlineState } from './offline';
 
 export interface GameHook {
@@ -9,6 +11,8 @@ export interface GameHook {
   badge(): string;
   offline(): string;
   sound(): { state: string; played: number; peak: number };
+  /** The real save, until the zoo scene uses it itself. */
+  save: { open(): SaveFile; keep(): Promise<boolean> };
 }
 
 declare global {
@@ -69,5 +73,6 @@ export function installTestHook(game: Phaser.Game): void {
     badge: () => (game.scene.getScene('FpsBadge') as unknown as { shown: string }).shown,
     offline: () => offlineState(),
     sound: () => ({ state: (game.sound as Phaser.Sound.WebAudioSoundManager).context.state, played, peak }),
+    save: { open: () => new SaveFile(browserStore()), keep: () => keepForever() },
   };
 }

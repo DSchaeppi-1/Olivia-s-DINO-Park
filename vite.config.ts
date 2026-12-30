@@ -12,7 +12,11 @@ export default defineConfig({
     chunkSizeWarningLimit: 2500,
     assetsInlineLimit: 0,
   },
-  test: { include: ['tests/unit/**/*.test.ts'] },
+  test: {
+    include: ['tests/unit/**/*.test.ts', 'tests/sim/**/*.test.ts'],
+    // The rules of the zoo must stay tested.
+    coverage: { include: ['src/core/**'], thresholds: { statements: 90, branches: 90, functions: 90, lines: 90 } },
+  },
   plugins: [
     VitePWA({
       // "prompt" with no prompt shown: a new version waits, and takes over the next time

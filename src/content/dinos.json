@@ -1,0 +1,10 @@
+[
+  { "id": "trex", "name": "T-rex", "body": "biped", "starter": true, "favouriteToy": "ball", "favouriteFood": "drumstick" },
+  { "id": "triceratops", "name": "Triceratops", "body": "quadruped", "starter": true, "favouriteToy": "rope", "favouriteFood": "melon" },
+  { "id": "longneck", "name": "Long-neck", "body": "longneck", "starter": true, "favouriteToy": "bubbles", "favouriteFood": "treetops" },
+  { "id": "stegosaurus", "name": "Stegosaurus", "body": "quadruped", "starter": false, "favouriteToy": "teddy", "favouriteFood": "berries" },
+  { "id": "ankylosaurus", "name": "Ankylosaurus", "body": "quadruped", "starter": false, "favouriteToy": "drum", "favouriteFood": "pumpkin" },
+  { "id": "parasaurolophus", "name": "Parasaurolophus", "body": "biped", "starter": false, "favouriteToy": "puddle", "favouriteFood": "flowers" },
+  { "id": "velociraptor", "name": "Velociraptor", "body": "biped", "starter": false, "favouriteToy": "kite", "favouriteFood": "egg" },
+  { "id": "pteranodon", "name": "Pteranodon", "body": "flyer", "starter": false, "favouriteToy": "trampoline", "favouriteFood": "fish" }
+]

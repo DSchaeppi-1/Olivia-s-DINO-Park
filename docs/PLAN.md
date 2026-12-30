@@ -15,7 +15,7 @@ In this document **"she"** is the player, **"you"** is the parent, and **"I"** i
 | 0. Repository and plan | Done |
 | 1. Empty game running on her tablet | Built, waiting for tablet check |
 | 2. Art and voice pilot (go/no-go) | Not started |
-| 3. The brain | Not started |
+| 3. The brain | Done. Built before Step 2 while Step 1 waited to be published |
 | 4. Pre-reader toolkit | Not started |
 | 5. The full zoo: 8 dinos, 8 pens, 8 toys | Not started |
 | 6. First two mini-games | Not started |
@@ -97,6 +97,7 @@ tests/      unit/  e2e/  assets/  sim/
 **Starting numbers** (in `balance.json`, tuned by simulation and then by watching her):
 - **Needs:** leaf refills in 150 s of play. Then a hopeful tummy rub. After 5 more minutes unfed the dino sits down and won't do tricks. After that it loses 1 heart per 5 minutes ignored.
 - **Care:** meal +6, favourite food +10, toy +4, favourite toy +8, snack +3, petting +2, kiss +2. Each gives full points once a minute; repeats still play the happy animation.
+- **Coins:** a visitor comes every 60 s of play and up to 3 wait. A finished mini-game round pays 3. Favourite food costs 2.
 - **Hearts:** reached at 0, 20, 60, 120 and 200 points.
 - **Shop:** snack 1, toys 3–10, hat 3–6, face paint 2–4, nail polish 2, plants 4–8, pen 8, egg 10. The 10-coin bag appears after 10 successful purchases of 5 coins or more.
 
@@ -191,6 +192,7 @@ Every step ends with `npm run check` green (types, unit, assets, browser tests),
 ### Step 3. The brain (no graphics)
 - Clock that only runs during play, needs, friendship, economy, difficulty, 20-minute session, versioned save in IndexedDB with backup copy and request for permanent storage.
 - **Tests:** unit tests for every rule above, 90% or higher coverage of `src/core`. Closing for 12 hours changes nothing. A corrupted save restores the backup.
+- **Measured with 60 simulated players:** an average one hatches all 8 dinos in about 7 sessions and can afford her first purchase after about 3 minutes. These are guesses about how a child plays, so the numbers are checked again when she plays.
 - **Simulated players over 10 sessions:** a *caring* player never loses a heart; an *average* player affords something every 3–4 minutes and a new egg about every 1–2 sessions; an *ignoring* player never goes below 1 heart; nobody gets stuck without a free action.
 
 ### Step 4. Pre-reader toolkit

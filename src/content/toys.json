@@ -1,0 +1,10 @@
+[
+  { "id": "ball", "name": "Ball", "price": 3 },
+  { "id": "bubbles", "name": "Bubbles", "price": 3 },
+  { "id": "teddy", "name": "Teddy", "price": 4 },
+  { "id": "drum", "name": "Drum", "price": 5 },
+  { "id": "rope", "name": "Tug rope", "price": 5 },
+  { "id": "puddle", "name": "Splash puddle", "price": 6 },
+  { "id": "kite", "name": "Butterfly kite", "price": 8 },
+  { "id": "trampoline", "name": "Trampoline", "price": 10 }
+]

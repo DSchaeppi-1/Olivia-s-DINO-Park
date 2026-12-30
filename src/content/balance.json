@@ -1,0 +1,55 @@
+{
+  "needs": {
+    "leafSeconds": 150,
+    "sitsDownAfterSeconds": 300,
+    "heartLostEverySeconds": 300,
+    "maxAwake": 3
+  },
+  "friendship": {
+    "heartsAt": [0, 20, 60, 120, 200],
+    "fullPointsEverySeconds": 60,
+    "points": {
+      "meal": 6,
+      "favouriteMeal": 10,
+      "toy": 4,
+      "favouriteToy": 8,
+      "snack": 3,
+      "pet": 2,
+      "kiss": 2
+    }
+  },
+  "tricks": [
+    { "id": "wave", "hearts": 1, "pays": 1 },
+    { "id": "roar", "hearts": 2, "pays": 2 },
+    { "id": "spin", "hearts": 3, "pays": 3 },
+    { "id": "dance", "hearts": 4, "pays": 4 },
+    { "id": "show", "hearts": 5, "pays": 5 }
+  ],
+  "visitors": { "everySeconds": 60, "maxWaiting": 3 },
+  "economy": {
+    "startCoins": 0,
+    "roundPays": 3,
+    "snack": 1,
+    "favouriteFood": 2,
+    "pen": 8,
+    "egg": 10,
+    "tenCoinBag": { "purchases": 10, "ofAtLeast": 5 }
+  },
+  "zoo": { "startPens": 2, "maxPens": 8 },
+  "difficulty": {
+    "cleanRoundsToStepUp": 2,
+    "fullHelpsToStepDown": 2,
+    "levels": {
+      "hatching": 2,
+      "counting": 3,
+      "memory": 4,
+      "puzzles": 4,
+      "bones": 3,
+      "dig": 3,
+      "tracing": 3,
+      "band": 3,
+      "colouring": 2
+    }
+  },
+  "session": { "minutes": 20 }
+}
