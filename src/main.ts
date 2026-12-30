@@ -12,6 +12,9 @@ const game = new Phaser.Game({
   backgroundColor: '#8ed66b',
   banner: false,
   disableContextMenu: true,
+  // Phaser hides slow frames by default, which also makes every timer run slow on a slow tablet.
+  // Real time matters here: help must come after 7 real seconds, and so must feeding.
+  fps: { smoothStep: false },
   // Several fingers can touch at once, so a resting palm doesn't block the finger that is playing.
   input: { activePointers: 5 },
   scale: {

@@ -35,8 +35,8 @@ export class FpsBadge extends Phaser.Scene {
     this.time.addEvent({ delay: 500, loop: true, callback: () => this.refresh() });
   }
 
-  override update(_time: number, delta: number): void {
-    this.frames.push(delta);
+  override update(): void {
+    this.frames.push(this.game.loop.rawDelta);
     if (this.frames.length > 300) this.frames.shift();
   }
 

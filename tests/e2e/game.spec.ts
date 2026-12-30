@@ -58,7 +58,11 @@ test('the hand steps aside while she plays and returns when she stops', async ({
   const egg = (await look(page, (g) => g.targets()))[0]!;
   await page.touchscreen.tap(egg.x, egg.y);
   await expect.poll(() => look(page, (g) => g.handVisible())).toBe(false);
-  await expect.poll(() => look(page, (g) => g.handVisible()), { timeout: 20_000 }).toBe(true);
+  // Real seconds, even on a tablet too slow to draw smoothly. Phaser stretches time by default.
+  const from = Date.now();
+  await expect.poll(() => look(page, (g) => g.handVisible()), { timeout: 20_000, intervals: [100] }).toBe(true);
+  expect(Date.now() - from).toBeGreaterThan(6000);
+  expect(Date.now() - from).toBeLessThan(9000);
 });
 
 test('held upright it asks to be turned, and taps do nothing', async ({ page }) => {
@@ -81,4 +85,21 @@ test('five taps in the corner show the speed, one does not', async ({ page }) =>
   expect(await look(page, (g) => g.badge())).toBe('');
   for (let i = 0; i < 4; i++) await page.touchscreen.tap(40, 40);
   await expect.poll(() => look(page, (g) => g.badge())).toMatch(/^speed \d+  slowest \d+\noffline ready  v\d/);
+});
+
+test('the speed shown is the real speed', async ({ page }) => {
+  await start(page);
+  for (let i = 0; i < 5; i++) await page.touchscreen.tap(40, 40);
+  // Slow the game down on purpose, to about 12 frames a second.
+  await page.evaluate(() => {
+    const drag = () => {
+      const until = performance.now() + 80;
+      while (performance.now() < until);
+      requestAnimationFrame(drag);
+    };
+    drag();
+  });
+  await expect
+    .poll(async () => Number(/slowest (\d+)/.exec(await look(page, (g) => g.badge()))?.[1] ?? 99), { timeout: 10_000 })
+    .toBeLessThan(15);
 });

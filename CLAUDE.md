@@ -24,6 +24,7 @@ Read `docs/PLAN.md` before starting work. Build one step at a time, in order.
 
 ## Code rules
 - Phaser is pinned to 4.3.0. Version 3 habits break on version 4, so read `node_modules/phaser/skills/` first.
+- Keep `fps.smoothStep: false` in `src/main.ts`. Phaser's default hides slow frames and makes every timer run slow on a slow tablet.
 - Game rules live in `src/core/` as plain TypeScript with an injected clock and no Phaser imports.
 - All tuning numbers live in `src/content/balance.json`.
 - Every mini-game implements the shared `MiniGame` contract and passes its shared tests.
